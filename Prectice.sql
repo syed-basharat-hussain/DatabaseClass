@@ -9,6 +9,7 @@ student_id int primary key,
 insert into Students values
 (1, "Ali"),
 (2, "Ahmad");
+select * from Students;
 
 create table instructors(
 instructor_id int primary key,
@@ -18,11 +19,11 @@ phone varchar(20) not null
 insert into instructors values
 (101,"Usman", "0344444"),
 (102, "Hina", "0355555");
-
+select * from instructors;
 
 
 create table courses(
-course_id int primary key,
+course_id varchar(20),
 course_name varchar(100),
 instructor_id int not null,
 constraint fk_course_instructor
@@ -31,11 +32,11 @@ foreign key (instructor_id) references instructors(instructor_id)
 insert into courses values
 ("C1", "SQL", 101),
 ("C2", "PHP", 102);
-
+select * from courses;
 
 create table Enrollment(
 student_id int not null,
-course_id varchar(10) not null,
+course_id varchar(20) not null,
 primary key (student_id, course_id),
 constraint fk_enrollment_student
 foreign key (student_id) 
@@ -48,6 +49,7 @@ insert into Enrollment values
 (1, 'C1'),
 (1, 'C2'),
 (2, 'C1');
+select * from Enrollment;
 
 select
 s.student_id,
