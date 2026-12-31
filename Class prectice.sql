@@ -55,3 +55,36 @@ from null_table;
     from sales 
     group by city
     order by city;
+    
+    select city, null as product, sum(amount)
+		from sales
+        group by city 
+--         order by amounts
+        
+        union all
+        select null ,product, sum(amount)
+        from sales
+        group by product
+        union all
+        select null, null, sum(amount)
+        from sales;
+--         order by amount;
+
+ select city, product, sum(amount)
+ from sales
+ group by city ,product with rollup;
+ 
+ select city, id, amount, sum(amount) over (partition by city
+ order by amount desc) as total_amount
+ from sales;
+ 
+ select amount ,
+	row_number() over w as rownumber,
+    rank() over w as rankno ,
+     dense_rank() over w as denserankno
+     from sales
+     window w as (order by amount desc);
+     select mont, sum(amount)as total,
+     sum(sum(amount))over (
+     order by month 
+     
